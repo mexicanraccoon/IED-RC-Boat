@@ -1,3 +1,4 @@
+
 #include <SPI.h> 
 #include <nRF24L01.h>
 #include <RF24.h>
@@ -21,11 +22,9 @@ PacketData txData;
 const int leftButton = 0;
 const int rightButton = 1;
 
-
 void setup() {
   // put your setup code here, to run once:
   Serial.begin(9600);
-  radio.begin();
 
   if (!radio.begin()) {
     Serial.println("Radio hardware error!");
@@ -33,7 +32,8 @@ void setup() {
   }
 
   radio.openWritingPipe(address);
-  radio.setPALevel(RF24_PA_HIGH);
+  radio.setPALevel(RF24_PA_LOW);
+  radio.setPayloadSize(sizeof(PacketData));
   radio.stopListening();
 }
 
@@ -43,20 +43,18 @@ void loop() {
   int rawLeft = analogRead(A0);
   int rawRight = analogRead(A1);
 
-  int leftPower = map(rawLeft, 0, 1023, -180, 180);
-  int rightPower = map(rawRight, 0, 1023, -180, 180);
-
-  if (leftPower < 20) leftPower = 0;
-  if (rightPower < 20) rightPower = 0;
-
+  int leftPower = map(rawLeft, 0, 1023, -90, 90);
+  int rightPower = map(rawRight, 0, 1023, -90, 90);
+  if (leftPower < 10) leftPower = 0;
+  if (rightPower < 10) rightPower = 0;
 
   txData.motorLeftSpeed = leftPower;
   txData.motorRightSpeed = rightPower;
-
   txData.leftButton = (digitalRead(leftButton) == LOW);
   txData.rightButton = (digitalRead(rightButton) == LOW);
 
   radio.write(&txData, sizeof(PacketData));
+  Serial.println(leftPower);
 
   delay(10);
 }
