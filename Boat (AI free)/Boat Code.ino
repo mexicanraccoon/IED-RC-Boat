@@ -42,8 +42,8 @@ void setup() {
   radio.setPayloadSize(sizeof(PacketData));
   radio.startListening();
 
-  LESC.attach(LESC_PIN, 800, 2000);
-  RESC.attach(RESC_PIN, 800, 2000);
+  LESC.attach(LESC_PIN, 1000, 2000);
+  RESC.attach(RESC_PIN, 1000, 2000);
 
   digitalWrite(LED_PIN, LOW);
 }
@@ -83,8 +83,8 @@ void loop() {
     Serial.println(leftPower);
     delay(50);
   } else {
-      LESC.write(0);
-      RESC.write(0);
+      LESC.write(90);
+      RESC.write(90);
       digitalWrite(LED_PIN, HIGH);
       tone(HORN_PIN, HORN_FREQ);
       lightOn = true;
