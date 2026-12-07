@@ -43,10 +43,10 @@ void loop() {
   int rawLeft = analogRead(A0);
   int rawRight = analogRead(A1);
 
-  int leftPower = map(rawLeft, 0, 1023, -90, 90);
-  int rightPower = map(rawRight, 0, 1023, -90, 90);
-  if (leftPower < 10) leftPower = 0;
-  if (rightPower < 10) rightPower = 0;
+  int leftPower = map(rawLeft, 0, 1023, 0, 180);
+  int rightPower = map(rawRight, 0, 1023, 0, 180);
+  if (abs(leftPower-90) < 10) leftPower = 90;
+  if (abs(rightPower-90) < 10) rightPower = 90;
 
   txData.motorLeftSpeed = leftPower;
   txData.motorRightSpeed = rightPower;
